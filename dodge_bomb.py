@@ -1,10 +1,13 @@
 import os
 import sys
-import pygame as pg
 import random
+import time
+import pygame as pg
+
 
 WIDTH, HEIGHT = 1100, 650
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 
 def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     """
@@ -18,6 +21,23 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     if rct.top < 0 or HEIGHT < rct.bottom: #縦方向にはみ出ている
         tate = False
     return yoko, tate
+
+
+def gameover(screen: pg.Surface) -> None:
+    gg_image = pg.Surface((WIDTH, HEIGHT))
+    pg.draw.rect(gg_image, (0, 0, 0), (0, 0, WIDTH, HEIGHT))
+    gg_image.set_alpha(150)
+    screen.blit(gg_image, [0, 0])
+    textfont = pg.font.Font(None, 80)
+    txt = textfont.render("Game Over", True, (255, 255, 255))
+    screen.blit(txt, [420, 325])
+    kk2_img = pg.image.load("fig/8.png")
+    screen.blit(kk2_img, [350, 315])
+    kk3_img = pg.image.load("fig/8.png")
+    screen.blit(kk3_img, [750, 315])
+    pg.display.update()
+    time.sleep(5)
+
 
 
 def main():
@@ -50,8 +70,10 @@ def main():
         screen.blit(bg_img, [0, 0]) 
 
         if kk_rct.colliderect(bb_rct):
+            gameover(screen)
             return
         
+
 
         key_lst = pg.key.get_pressed()
         sum_mv = [0, 0]
@@ -81,7 +103,7 @@ def main():
         screen.blit(bb_img, bb_rct)
         pg.display.update()
         tmr += 1
-        clock.tick(10)
+        clock.tick(50)
 
 
 if __name__ == "__main__":
