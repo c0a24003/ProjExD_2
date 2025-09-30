@@ -24,19 +24,19 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
 
 
 def gameover(screen: pg.Surface) -> None:
-    gg_image = pg.Surface((WIDTH, HEIGHT))
-    pg.draw.rect(gg_image, (0, 0, 0), (0, 0, WIDTH, HEIGHT))
-    gg_image.set_alpha(150)
+    gg_image = pg.Surface((WIDTH, HEIGHT)) #背景を追加
+    pg.draw.rect(gg_image, (0, 0, 0), (0, 0, WIDTH, HEIGHT)) #背景を黒で塗りつぶす
+    gg_image.set_alpha(150) #透明度を150に設定
     screen.blit(gg_image, [0, 0])
-    textfont = pg.font.Font(None, 80)
-    txt = textfont.render("Game Over", True, (255, 255, 255))
+    textfont = pg.font.Font(None, 80) #フォントサイズを80に設定
+    txt = textfont.render("Game Over", True, (255, 255, 255)) #黒字のフォント
     screen.blit(txt, [420, 325])
-    kk2_img = pg.image.load("fig/8.png")
+    kk2_img = pg.image.load("fig/8.png") #文字の右側にこうかとん
     screen.blit(kk2_img, [350, 315])
-    kk3_img = pg.image.load("fig/8.png")
+    kk3_img = pg.image.load("fig/8.png") #文字の左側にこうかとん
     screen.blit(kk3_img, [750, 315])
     pg.display.update()
-    time.sleep(5)
+    time.sleep(5) #5秒間だけ表示
 
 
 def init_bb_imgs() -> tuple[[pg.Surface], list[int]]:
